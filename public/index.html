@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telugu Dumb Charades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg-glow glow-a"></div>
+  <div class="bg-glow glow-b"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">🎭</div>
+      <div>
+        <div class="brand-title">TELUGU DUMB CHARADES</div>
+        <div class="brand-sub">Movie Night • Multiplayer</div>
+      </div>
+    </div>
+    <div id="connection" class="connection offline">● Offline</div>
+  </header>
+
+  <main>
+    <section id="setup" class="screen active">
+      <div class="hero-card">
+        <span class="eyebrow">THE ULTIMATE MOVIE GUESSING GAME</span>
+        <h1>Act it.<br><span>Guess it first.</span></h1>
+        <p class="hero-copy">Create a game for 2–4 teams, hand the screen to the actor, and let the other teams race to guess the Telugu movie.</p>
+
+        <div class="setup-grid">
+          <div class="panel">
+            <h2>How many teams?</h2>
+            <div class="team-count">
+              <button class="count active" data-count="2">2</button>
+              <button class="count" data-count="3">3</button>
+              <button class="count" data-count="4">4</button>
+            </div>
+            <button id="createBtn" class="primary big">CREATE GAME <span>→</span></button>
+          </div>
+
+          <div class="panel tips">
+            <div class="tip"><b>01</b><span>Create a game and share the 6-digit game code.</span></div>
+            <div class="tip"><b>02</b><span>Each team joins with its own PIN.</span></div>
+            <div class="tip"><b>03</b><span>The actor enters their team PIN to reveal the movie.</span></div>
+            <div class="tip"><b>04</b><span>First opposing team to press their guess button gets the point.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lobby" class="screen">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">GAME LOBBY</span>
+          <h2>Join the movie night</h2>
+        </div>
+        <div class="game-code"><small>GAME CODE</small><strong id="gameCode">------</strong></div>
+      </div>
+
+      <div id="teamCards" class="team-cards"></div>
+
+      <div class="lobby-actions">
+        <div class="join-box">
+          <input id="joinName" placeholder="Player name (optional)" maxlength="24" />
+          <input id="joinPin" inputmode="numeric" maxlength="3" placeholder="Team PIN" />
+          <button id="joinBtn" class="primary">JOIN TEAM</button>
+        </div>
+        <button id="startBtn" class="secondary">START GAME</button>
+        <button id="resetBtn" class="ghost">RESET</button>
+      </div>
+    </section>
+
+    <section id="game" class="screen">
+      <div class="game-head">
+        <div>
+          <span class="eyebrow">ROUND <span id="roundNo">1</span></span>
+          <h2 id="actingLabel">Team 1 is acting</h2>
+        </div>
+        <div id="phaseBadge" class="phase-badge">ACTING</div>
+      </div>
+
+      <div class="game-layout">
+        <div class="movie-stage">
+          <div id="moviePosterWrap" class="poster-wrap">
+            <img id="moviePoster" alt="Movie poster" />
+            <div id="noPoster" class="no-poster">🎬<br><span>Poster unavailable</span></div>
+          </div>
+          <div class="movie-meta">
+            <span id="movieYear" class="pill"></span>
+            <span class="pill">TELUGU MOVIE</span>
+          </div>
+          <h1 id="movieTitle" class="movie-title">Movie</h1>
+          <div id="actorHint" class="actor-hint">Actor view — keep this screen away from the guessing teams.</div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="score-card">
+            <div class="score-title">LIVE SCORE</div>
+            <div id="scoreboard"></div>
+          </div>
+
+          <div id="guessPanel" class="guess-card">
+            <div class="score-title">WHO GUESSED FIRST?</div>
+            <p>Only the first button pressed wins the point.</p>
+            <div id="guessButtons" class="guess-buttons"></div>
+            <button id="skipBtn" class="secondary full">SKIP MOVIE</button>
+          </div>
+
+          <div id="roundOver" class="round-over hidden">
+            <div id="resultIcon">🏆</div>
+            <h3 id="resultTitle">Round over</h3>
+            <p id="resultText"></p>
+            <div class="next-actions">
+              <input id="nextPin" inputmode="numeric" maxlength="3" placeholder="Next actor PIN" />
+              <button id="nextBtn" class="primary">NEXT ROUND →</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="errorToast" class="toast"></section>
+  </main>
+
+  <footer>
+    <span>Telugu Dumb Charades</span>
+    <span>•</span>
+    <span>Movie data & images powered by TMDB</span>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
